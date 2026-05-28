@@ -1,0 +1,64 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model GithubProfile {
+  id               Int      @id @default(autoincrement())
+
+  githubId         Int      @unique
+  username         String   @unique
+  name             String?
+  bio              String?  @db.Text
+  avatarUrl        String?
+  githubUrl        String
+
+  followers        Int      @default(0)
+  following        Int      @default(0)
+  publicRepos      Int      @default(0)
+
+  totalStars       Int      @default(0)
+  topLanguages     Json?
+
+  mostPopularRepo  String?
+  accountCreatedAt DateTime?
+
+  location         String?
+  company          String?
+
+  analyzedAt       DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  repositories     Repository[]
+
+  @@index([username])
+}
+
+model Repository {
+  id            Int      @id @default(autoincrement())
+
+  repoId        Int      @unique
+  name          String
+  description   String?  @db.Text
+
+  stars         Int      @default(0)
+  forks         Int      @default(0)
+
+  language      String?
+  repoUrl       String
+
+  isPrivate     Boolean  @default(false)
+  isArchived    Boolean  @default(false)
+
+  createdAt     DateTime
+  updatedAt     DateTime
+
+  profileId     Int
+  profile       GithubProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@index([name])
+}

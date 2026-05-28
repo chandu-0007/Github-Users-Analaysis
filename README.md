@@ -34,6 +34,94 @@ A backend application built using Express.js, TypeScript, Prisma ORM, and MySQL 
 * GitHub REST API
 
 ---
+# Postman Collection
+
+A Postman collection is included for easy API testing.
+
+## Import Collection
+
+1. Open Postman
+2. Click **Import**
+3. Select the provided collection file
+
+## Collection File
+
+```txt
+postman/Github-Profile-Analyzer.postman_collection.json
+```
+
+## Included APIs
+
+* Analyze GitHub Profile
+* Get All Profiles
+* Get Single Profile
+
+---
+
+# Example Base URL
+
+```txt
+https://github-users-analaysis.onrender.com/api/github/profiles 
+```
+Response : 
+{
+    "success": true,
+    "count": 1,
+    "data": [
+        {
+            "id": 1,
+            "githubId": 186449782,
+            "username": "chandu-0007",
+            "name": "Chandra Sekhar",
+            "bio": "Full Stack Developer | MERN | Java | DSA Enthusiast ",
+            "avatarUrl": "https://avatars.githubusercontent.com/u/186449782?v=4",
+            "githubUrl": "https://github.com/chandu-0007",
+            "followers": 0,
+            "following": 0,
+            "publicRepos": 14,
+            "totalStars": 0,
+            "topLanguages": [
+                "TypeScript",
+                "Java",
+                "JavaScript"
+            ],
+            "mostPopularRepo": "",
+            "accountCreatedAt": null,
+            "location": null,
+            "company": null,
+            "analyzedAt": "2026-05-28T08:02:28.515Z",
+            "updatedAt": "2026-05-28T08:02:28.515Z"
+        }
+    ]
+}
+
+## post request : https://github-users-analaysis.onrender.com/api/github/analyze/chandu-000
+Response : 
+{
+    "success": true,
+    "message": "Profile analyzed successfully",
+    "data": {
+        "id": 2,
+        "githubId": 143570163,
+        "username": "chandu-000",
+        "name": null,
+        "bio": null,
+        "avatarUrl": "https://avatars.githubusercontent.com/u/143570163?v=4",
+        "githubUrl": "https://github.com/chandu-000",
+        "followers": 0,
+        "following": 0,
+        "publicRepos": 0,
+        "totalStars": 0,
+        "topLanguages": [],
+        "mostPopularRepo": "",
+        "accountCreatedAt": null,
+        "location": null,
+        "company": null,
+        "analyzedAt": "2026-05-28T08:09:58.531Z",
+        "updatedAt": "2026-05-28T08:09:58.531Z"
+    }
+}
+
 
 # Setup Instructions
 
